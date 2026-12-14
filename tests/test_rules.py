@@ -33,7 +33,7 @@ def test_CA_05_1_Majorité_tour_1_divergence_unanimite():
     # Vérifie que la règle majoritaire ne valide pas si les votes sont différents
     # Arrange
     votes = ["5", "5", "8"]
-    regle = "majorité"
+    regle = "majorite"
     tour = 1
 
     # Act
@@ -47,21 +47,21 @@ def test_CA_05_2_Majorité_tour_2_valide():
     # Vérifie que la règle majoritaire valide si les votes sont majoritaires au tour 2
     # Arrange
     votes = ["5", "5", "8"]
-    regle = "majorité"
+    regle = "majorite"
     tour = 2
 
     # Act
     resultat = evaluer_votes(votes, regle, tour)
 
     # Assert
-    assert resultat.statut == "validé"
+    assert resultat.statut == "valide"
     assert resultat.valeur_retenue == "5"
 
 def test_CA_05_3_Majorité_tour_2_egalité():
     # Vérifie que la règle majoritaire ne valide pas si les votes sont egaux
     # Arrange
     votes = ["5", "5", "8", "8"]
-    regle = "majorité"
+    regle = "majorite"
     tour = 2
 
     # Act
@@ -75,12 +75,12 @@ def test_CA_05_3_Majorité_tour_2_valide():
     # Vérifie que la règle majoritaire valide si les votes sont unanimes
     # Arrange
     votes = ["8", "8", "8"]
-    regle = "majorité"
+    regle = "majorite"
     tour = 2
 
     # Act
     resultat = evaluer_votes(votes, regle, tour)
 
     # Assert
-    assert resultat.statut == "validé"
+    assert resultat.statut == "valide"
     assert resultat.valeur_retenue == "8"

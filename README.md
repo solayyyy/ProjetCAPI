@@ -1,4 +1,4 @@
-![Statut CI](https://github.com/solayyyy/ProjetCAPI/actions/workflows/ci.yml/badge.svg)
+![Statut CI](https://github.com/solayyyy/ProjetCAPI/actions/workflows/tests.yml/badge.svg)
 
 # ProjetCAPI
 

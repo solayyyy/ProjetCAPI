@@ -7,9 +7,16 @@
 1. Cloner le projet :
 ```bash
 git clone https://github.com/solayyyy/ProjetCAPI/
-cd ProjetCapi
+cd ProjetCAPI
 ```
 
 2. Exécuter le programme :
 ```bash
-python src/main.py
+python -m src.main
+```
+
+3. Lancer les tests :
+```bash
+pip install -r requirements.txt
+python -m pytest -v
+```

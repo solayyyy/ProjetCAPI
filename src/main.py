@@ -1,12 +1,12 @@
 import sys
-from models import Backlog, SessionPoker
-from cli import (
+from src.models import Backlog, SessionPoker
+from src.cli import (
     afficher_revelation,
     choisir_regle,
     saisir_joueurs,
     saisir_vote_masque,
 )
-from rules import evaluer_votes
+from src.rules import evaluer_votes
 
 
 def main() -> None:

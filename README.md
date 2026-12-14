@@ -1,3 +1,5 @@
+![Statut CI](https://github.com/solayyyy/ProjetCAPI/actions/workflows/tests.yml/badge.svg)
+
 # ProjetCAPI
 
 ## Lancement de l'application

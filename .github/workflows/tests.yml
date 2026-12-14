@@ -1,0 +1,38 @@
+
+name: CI
+
+# Déclencheurs : lance les tests automatiquement lors d'un push sur main ou lors de l'ouverture/mise à jour d'une Pull Request ciblant main
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    # Environnement : utilise la dernière version d'Ubuntu pour exécuter les tests
+    runs-on: ubuntu-latest
+
+    steps:
+        # Étape 1 : Récupère le code source du dépôt sur la machine virtuelle (SHA v4.2.2)
+      - name: Récupération du dépôt
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+        # Étape 2 : Installe et configure l'interpréteur Python 3.12 (SHA v6.0.0)
+      - name: Installation de Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.0.0
+        with:
+          python-version: "3.12"
+
+      # Étape 3 : Installe les dépendances nécessaires pour exécuter les tests
+      - name: Installation des dépendances
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      # Étape 4 : Exécute tous les tests unitaires ; échoue si au moins un test est rouge
+      - name: Lancement des tests unitaires
+        run: python -m pytest -v

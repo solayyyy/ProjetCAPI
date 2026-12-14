@@ -1,0 +1,21 @@
+name: Tests Unitaires
+
+on: [push, pull_request]
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Configurer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Installer pytest
+        run: pip install pytest
+
+      - name: Lancer les tests
+        run: python -m pytest -v

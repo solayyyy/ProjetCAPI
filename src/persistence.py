@@ -2,6 +2,44 @@ import json
 from pathlib import Path
 from typing import Any
 
+def sauvegarder_partie(
+    projet: str,
+    regle: str,
+    joueurs: list[str],
+    fonctionnalites_estimees: list[dict[str, Any]],
+    index_courant: int,
+    backlog_fonctionnalites: list[dict[str, str]],
+    chemin: str = "sauvegarde.json",
+) -> Path:
+    """
+    Rôle : Sauvegarde l'état complet de la session en cours dans un fichier JSON (carte 'cafe').
+
+    Paramètres :
+    - projet (str) : Nom du projet en cours.
+    - regle (str) : Règle de validation choisie ("strict", "majorite", "mediane").
+    - joueurs (list[str]) : Liste des pseudos des joueurs.
+    - fonctionnalites_estimees (list[dict[str, Any]]) : Fonctionnalités déjà validées avec leur estimation.
+    - index_courant (int) : Index de la fonctionnalité en cours dans le backlog.
+    - backlog_fonctionnalites (list[dict[str, str]]) : Liste complète des fonctionnalités du backlog (id, titre).
+    - chemin (str) : Chemin du fichier JSON de sauvegarde (par défaut "sauvegarde.json").
+
+    Valeur de retour :
+    - Path : Chemin du fichier JSON créé.
+    """
+    etat = {
+        "projet": projet,
+        "regle": regle,
+        "joueurs": joueurs,
+        "index_courant": index_courant,
+        "backlog": backlog_fonctionnalites,
+        "fonctionnalites_estimees": fonctionnalites_estimees,
+    }
+    fichier = Path(chemin)
+    fichier.write_text(
+        json.dumps(etat, indent=2, ensure_ascii=False),
+        encoding="utf-8",
+    )
+    return fichier
 
 def exporter_backlog_json(
     projet: str,

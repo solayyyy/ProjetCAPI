@@ -1,0 +1,24 @@
+{
+  "projet": "Bibliothèque en ligne",
+  "regle": "strict",
+  "joueurs": [
+    "lili",
+    "lolo"
+  ],
+  "index_courant": 0,
+  "backlog": [
+    {
+      "id": "F1",
+      "titre": "Rechercher un livre par titre"
+    },
+    {
+      "id": "F2",
+      "titre": "Emprunter un livre disponible"
+    },
+    {
+      "id": "F3",
+      "titre": "Recevoir un rappel avant la date de retour"
+    }
+  ],
+  "fonctionnalites_estimees": []
+}

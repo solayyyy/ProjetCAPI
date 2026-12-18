@@ -7,6 +7,7 @@ from src.cli import (
     saisir_vote_masque,
 )
 
+from src.persistence import exporter_backlog_json, sauvegarder_partie
 from src.persistence import exporter_backlog_json
 from src.rules import evaluer_votes
 
@@ -26,7 +27,7 @@ def main() -> None:
 
     fonctionnalites_estimees = []
 
-    for feature in backlog.fonctionnalites:
+    for index_courant, feature in enumerate(backlog.fonctionnalites):
         tour = 1
         while True:
             session.reinitialiser_votes()
@@ -39,6 +40,23 @@ def main() -> None:
             afficher_revelation(session.votes_courants, feature, tour)
 
             votes_liste = list(session.votes_courants.values())
+            # US-09 : Si TOUS les joueurs jouent 'cafe', on sauvegarde et on quitte proprement
+            if all(v == "cafe" for v in votes_liste):
+                backlog_dict = [
+                    {"id": f.id, "titre": f.titre}
+                    for f in backlog.fonctionnalites
+                ]
+                fichier_sauvegarde = sauvegarder_partie(
+                    projet=backlog.projet,
+                    regle=regle,
+                    joueurs=session.joueurs,
+                    fonctionnalites_estimees=fonctionnalites_estimees,
+                    index_courant=index_courant,
+                    backlog_fonctionnalites=backlog_dict,
+                    chemin="sauvegarde.json",
+                )
+                print(f"\n☕ Pause café ! Partie sauvegardée dans : {fichier_sauvegarde}")
+                return
             resultat = evaluer_votes(votes_liste, regle, tour)
 
             if resultat.statut == "valide":

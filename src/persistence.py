@@ -41,6 +41,22 @@ def sauvegarder_partie(
     )
     return fichier
 
+def charger_partie(chemin: str = "sauvegarde.json") -> dict[str, Any]:
+    """
+    Rôle : Recharge l'état complet d'une session sauvegardée depuis un fichier JSON.
+
+    Paramètres :
+    - chemin (str) : Chemin du fichier JSON de sauvegarde (par défaut "sauvegarde.json").
+
+    Valeur de retour :
+    - dict[str, Any] : Dictionnaire contenant projet, regle, joueurs, index_courant, backlog et fonctionnalites_estimees.
+    """
+    fichier = Path(chemin)
+    if not fichier.is_file():
+        raise FileNotFoundError(f"Sauvegarde introuvable : {chemin}")
+
+    return json.loads(fichier.read_text(encoding="utf-8"))
+
 def exporter_backlog_json(
     projet: str,
     regle: str,

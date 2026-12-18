@@ -1,5 +1,6 @@
 import sys
-from src.models import Backlog, SessionPoker
+from pathlib import Path
+from src.models import Backlog, SessionPoker, Fonctionnalite
 from src.cli import (
     afficher_revelation,
     choisir_regle,
@@ -7,15 +8,43 @@ from src.cli import (
     saisir_vote_masque,
 )
 
-from src.persistence import exporter_backlog_json, sauvegarder_partie
-from src.persistence import exporter_backlog_json
+from src.persistence import charger_partie, exporter_backlog_json, sauvegarder_partie
 from src.rules import evaluer_votes
 
 
 def main() -> None:
-    joueurs = saisir_joueurs()
-    session = SessionPoker(joueurs)
-    regle = choisir_regle()
+    chemin_sauvegarde = Path("sauvegarde.json")
+    etat_repris = None
+
+    if chemin_sauvegarde.is_file():
+        choix = input("Une sauvegarde existe. Reprendre la partie ? (o/n) : ").strip().lower()
+        if choix == "o":
+            etat_repris = charger_partie(str(chemin_sauvegarde))
+
+    if etat_repris:
+        joueurs = etat_repris["joueurs"]
+        session = SessionPoker(joueurs)
+        regle = etat_repris["regle"]
+        taches = [
+            Fonctionnalite(id=item["id"], titre=item["titre"])
+            for item in etat_repris["backlog"]
+        ]
+        backlog = Backlog(projet=etat_repris["projet"], fonctionnalites=taches)
+        fonctionnalites_estimees = etat_repris["fonctionnalites_estimees"]
+        index_depart = etat_repris["index_courant"]
+        print(f"\n Reprise du projet : {backlog.projet} (règle : {regle})")
+    else:
+        joueurs = saisir_joueurs()
+        session = SessionPoker(joueurs)
+        regle = choisir_regle()
+        try:
+            backlog = Backlog.charger_depuis_fichier("exemples/backlog.json")
+        except Exception as err:
+            print(f"Erreur lors du chargement du backlog : {err}", file=sys.stderr)
+            sys.exit(1)
+        fonctionnalites_estimees = []
+        index_depart = 0
+        print(f"\nProjet actif : {backlog.projet}")
 
     try:
         backlog = Backlog.charger_depuis_fichier("exemples/backlog.json")
@@ -27,7 +56,8 @@ def main() -> None:
 
     fonctionnalites_estimees = []
 
-    for index_courant, feature in enumerate(backlog.fonctionnalites):
+    for index_courant in range(index_depart, len(backlog.fonctionnalites)):
+        feature = backlog.fonctionnalites[index_courant]
         tour = 1
         while True:
             session.reinitialiser_votes()
@@ -68,7 +98,7 @@ def main() -> None:
                 })
                 break
 
-            print("🔄 Pas de consensus (revote nécessaire). Discutez puis revotez !")
+            print(" Pas de consensus (revote nécessaire). Discutez puis revotez !")
             tour += 1
 
 
@@ -80,6 +110,8 @@ def main() -> None:
         chemin="export_backlog.json"
     )
     print(f"Backlog estimé exporté dans {fichier_export}")
+    if chemin_sauvegarde.is_file():
+        chemin_sauvegarde.unlink()
 
 if __name__ == "__main__":
     main()

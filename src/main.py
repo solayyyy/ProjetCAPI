@@ -55,7 +55,7 @@ def main() -> None:
                     backlog_fonctionnalites=backlog_dict,
                     chemin="sauvegarde.json",
                 )
-                print(f"\n☕ Pause café ! Partie sauvegardée dans : {fichier_sauvegarde}")
+                print(f"\n Carte café jouée par tout le monde ! Partie sauvegardée dans : {fichier_sauvegarde}")
                 return
             resultat = evaluer_votes(votes_liste, regle, tour)
 

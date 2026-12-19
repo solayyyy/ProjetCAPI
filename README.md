@@ -15,7 +15,7 @@ cd ProjetCAPI
 python -m src.main
 ```
 
-3. Lancer les tests :
+3. Lancer les tests manuellements :
 ```bash
 pip install -r requirements.txt
 python -m pytest -v

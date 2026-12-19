@@ -37,10 +37,9 @@ jobs:
       - name: Lancement des tests unitaires
         run: python -m pytest -v
 
-        # Étape 5 : Installe pdoc et génère la documentation HTML depuis les docstrings de src/
+        # Étape 5 : génère la documentation HTML depuis les docstrings de src/
       - name: Génération de la documentation
         run: |
-          python -m pip install pdoc
           python -m pdoc src -o site
 
       # Étape 6 : Conserve le dossier 'site' généré comme artefact téléchargeable du run

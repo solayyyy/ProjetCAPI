@@ -23,6 +23,8 @@ Les options retenues sont les 1, 2 et 3, car nous avons choisi de demander à l'
 
 ## Conséquences
 
-- **Positives** : Les temps de pause améliore la discussion dans l'équipe, les règles sont facile a retenir et employer
-- **Négatives** (ce que l'on accepte de perdre) : certaines fonctionnalité peuvent demandé plusieurs tour avant de montrer un réel ajout.
-- **Ce qui nous ferait revenir sur cette décision*** : Si on devait limiter le nombre de tour nous changerions de mode de fonctionnement.
+- **Positives** : les temps de pause améliorent la discussion dans l'équipe ; les règles sont faciles à retenir et à employer.
+
+- **Négatives (ce que l'on accepte de perdre)** : certaines fonctionnalités peuvent demander plusieurs tours avant de montrer un réel ajout.
+
+- **Ce qui nous ferait revenir sur cette décision** : si l'on devait limiter le nombre de tours, nous changerions de mode de fonctionnement.
